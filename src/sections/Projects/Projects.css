@@ -1,0 +1,21 @@
+/* ---------------------------------------------------------------
+   Projects — ripple animation, syntax highlighting, grid
+---------------------------------------------------------------- */
+
+/* Ripple expansion — driven by inline styles + this keyframe */
+@keyframes ripple-expand {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  60%  { opacity: 0.5; }
+  100% { transform: scale(40);  opacity: 0; }
+}
+
+/* Syntax highlight tokens (used by the inline highlighter in Projects.jsx) */
+.tok-string { color: #86efac; }
+.tok-comment { color: #71717a; font-style: italic; }
+.tok-kw { color: #c4b5fd; }
+.tok-num { color: #fcd34d; }
+.tok-type { color: #7dd3fc; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

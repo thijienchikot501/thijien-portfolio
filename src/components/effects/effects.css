@@ -1,0 +1,103 @@
+/* ---------------------------------------------------------------
+   Background effects — neutral zinc/monochrome.
+   All animation is GPU-composited transforms/opacity only.
+---------------------------------------------------------------- */
+
+/* === Ambient orbs — white/silver === */
+@keyframes orb-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(6%, 4%, 0) scale(1.08); }
+}
+@keyframes orb-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-5%, 6%, 0) scale(1.06); }
+}
+@keyframes orb-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(4%, -6%, 0) scale(1.1); }
+}
+
+.effect-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  will-change: transform;
+  pointer-events: none;
+}
+.effect-orb--a { animation: orb-drift-a 42s ease-in-out infinite; }
+.effect-orb--b { animation: orb-drift-b 52s ease-in-out infinite; }
+.effect-orb--c { animation: orb-drift-c 60s ease-in-out infinite; }
+
+/* === Particles === */
+@keyframes particle-drift {
+  0%   { transform: translate3d(0, 0, 0); opacity: var(--p-o-min, 0.15); }
+  50%  { transform: translate3d(var(--p-x, 20px), var(--p-y, -20px), 0); opacity: var(--p-o-max, 0.4); }
+  100% { transform: translate3d(0, 0, 0); opacity: var(--p-o-min, 0.15); }
+}
+
+.effect-particle {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: particle-drift var(--p-dur, 60s) ease-in-out infinite;
+  animation-delay: var(--p-delay, 0s);
+}
+
+/* === Custom cursor (unchanged — no colors) === */
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-active body,
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active [role='button'] {
+    cursor: none;
+  }
+  .custom-cursor-active input,
+  .custom-cursor-active textarea,
+  .custom-cursor-active select {
+    cursor: text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effect-orb,
+  .effect-particle {
+    animation: none !important;
+  }
+}
+/* ---------------------------------------------------------------
+   Typewriter cursor — blinking silver/white bar.
+---------------------------------------------------------------- */
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background-color: #e4e4e7;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  animation: tw-blink 1s steps(2) infinite;
+}
+
+@keyframes tw-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+    opacity: 0;
+  }
+}
+/* ---------------------------------------------------------------
+   Kinetic typography — emphasis on key concepts
+   Subtle scale + silver highlight. No color shifting.
+---------------------------------------------------------------- */
+.typewriter-emphasis {
+  display: inline;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.005em;
+}

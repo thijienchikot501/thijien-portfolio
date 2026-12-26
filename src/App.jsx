@@ -1,64 +1,57 @@
+import { Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import Container from '@/components/common/Container.jsx';
-import Section from '@/components/layout/Section.jsx';
-import Button from '@/components/ui/Button.jsx';
-import GlassPanel from '@/components/ui/GlassPanel.jsx';
-import { siteConfig } from '@/data/site.js';
+import Navbar from '@/components/layout/Navbar.jsx';
+import Footer from '@/components/layout/Footer.jsx';
+import ScrollToTop from '@/components/layout/ScrollToTop.jsx';
+import GlobalBackground from '@/components/background/GlobalBackground.jsx';
+import CustomCursor from '@/components/effects/CustomCursor.jsx';
+import ScrollProgress from '@/components/effects/ScrollProgress.jsx';
+import BackToTop from '@/components/effects/BackToTop.jsx';
+import LoadingScreen from '@/components/effects/LoadingScreen.jsx';
+import HomePage from '@/pages/HomePage.jsx';
+import AboutPage from '@/pages/AboutPage.jsx';
+import ProjectsPage from '@/pages/ProjectsPage.jsx';
+import ProjectPage from '@/pages/ProjectPage.jsx';
+import ContactPage from '@/pages/ContactPage.jsx';
+import { motionConfig } from '@/animations/motionConfig.js';
 
 /**
- * Phase 2 foundation screen.
- * Confirms the app, design tokens, Framer Motion and primitives work together.
- * Real sections are composed here in Phase 3.
+ * Root application shell.
+ *
+ * Routes:
+ *   /                → HomePage (overview)
+ *   /about           → AboutPage (About + Education + Philosophy)
+ *   /projects        → ProjectsPage (full grid)
+ *   /projects/:id    → ProjectPage (single project details)
+ *   /contact         → ContactPage
  */
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <main className="min-h-screen bg-bg-base text-text-primary">
-        <Section className="flex min-h-screen items-center">
-          <Container className="w-full">
-            <div className="flex flex-col items-center gap-10 text-center">
-              <div className="flex flex-col items-center gap-3">
-                <span
-                  className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-border-subtle bg-bg-surface font-display text-xl font-bold text-accent-cyan shadow-[0_0_40px_rgba(6,182,212,0.25)]"
-                  aria-hidden="true"
-                >
-                  TC
-                </span>
-                <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                  {siteConfig.name}
-                </h1>
-                <p className="max-w-xl text-text-secondary">
-                  {siteConfig.role}
-                </p>
-              </div>
+    <MotionConfig {...motionConfig}>
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-button focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
+      >
+        Skip to main content
+      </a>
+      <LoadingScreen />
+      <GlobalBackground />
+      <ScrollProgress />
+      <CustomCursor />
+      <BackToTop />
+      <ScrollToTop />
 
-              <GlassPanel className="w-full max-w-md">
-                <p className="font-mono text-sm text-text-secondary">
-                  Phase 2 foundation is live.
-                </p>
-                <p className="mt-2 text-sm text-text-secondary">
-                  Vite · React · Tailwind CSS v4 · Framer Motion · Lucide React
-                </p>
-              </GlassPanel>
-
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Button as="a" href={siteConfig.github} target="_blank" rel="noreferrer">
-                  GitHub
-                </Button>
-                <Button
-                  as="a"
-                  href={siteConfig.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant="secondary"
-                >
-                  LinkedIn
-                </Button>
-              </div>
-            </div>
-          </Container>
-        </Section>
-      </main>
+      <div className="min-h-screen bg-transparent text-text-primary">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:id" element={<ProjectPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Routes>
+        <Footer />
+      </div>
     </MotionConfig>
   );
 }

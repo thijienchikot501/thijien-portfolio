@@ -1,0 +1,58 @@
+/* ---------------------------------------------------------------
+   Orbital Arsenal — continuous ring rotation + true counter-spin.
+   Both animations share --orbit-duration, --orbit-delay, and
+   --orbit-direction so icons stay strictly upright at 60fps.
+---------------------------------------------------------------- */
+
+@keyframes orbital-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes orbital-counter-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+.orbital-spin {
+  animation: orbital-spin var(--orbit-duration, 60s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  animation-direction: var(--orbit-direction, normal);
+  will-change: transform;
+}
+
+.orbital-counter-spin {
+  animation: orbital-counter-spin var(--orbit-duration, 60s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  animation-direction: var(--orbit-direction, normal);
+  will-change: transform;
+}
+
+/* Pause BOTH ring and upright counter-spin on hover or keyboard focus */
+.orbital-stage:hover .orbital-spin,
+.orbital-stage:hover .orbital-counter-spin,
+.orbital-stage:focus-within .orbital-spin,
+.orbital-stage:focus-within .orbital-counter-spin {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-spin,
+  .orbital-counter-spin {
+    animation: none;
+  }
+}
+
+/* Accessibility — focus ring on icon buttons */
+.orbital-icon-chip:focus-visible > span:first-child {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+/* Slightly slower outer rings on small screens */
+@media (max-width: 640px) {
+  .orbital-spin,
+  .orbital-counter-spin {
+    animation-duration: calc(var(--orbit-duration, 60s) * 1.3);
+  }
+}

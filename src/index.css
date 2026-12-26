@@ -1,111 +1,220 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* ---------------------------------------------------------------
+   Design tokens — Pure Black & Dark Zinc theme
+---------------------------------------------------------------- */
+@theme {
+  /* === Core palette === */
+  --color-bg-base: #000000;              /* pure black canvas */
+  --color-bg-surface: #09090b;           /* primary dark surface */
+  --color-bg-surface-2: #18181b;         /* secondary dark surface */
+  --color-bg-elevated: #27272a;          /* elevated surface */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* === Zinc scale (full) === */
+  --color-zinc-950: #09090b;
+  --color-zinc-900: #18181b;
+  --color-zinc-800: #27272a;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-600: #52525b;
+  --color-zinc-500: #71717a;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-50: #fafafa;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  /* === Text hierarchy === */
+  --color-text-primary: #fafafa;         /* zinc-50 — headings, high contrast */
+  --color-text-secondary: #d4d4d8;       /* zinc-300 — body paragraphs */
+  --color-text-muted: #a1a1aa;           /* zinc-400 — labels, meta */
+  --color-text-subtle: #71717a;          /* zinc-500 — de-emphasized */
+
+  /* === Borders === */
+  --color-border: #3f3f46;               /* zinc-700 — standard borders */
+  --color-border-subtle: rgba(161, 161, 170, 0.16);   /* zinc-400/16 */
+  --color-border-hover: rgba(244, 244, 245, 0.35);    /* zinc-100/35 */
+
+  /* === Card surfaces (glassmorphism) === */
+  --color-card: rgba(24, 24, 27, 0.72);           /* zinc-900/72 */
+  --color-card-elevated: rgba(39, 39, 42, 0.65);  /* zinc-800/65 */
+
+  /* === Legacy accent tokens (kept for compatibility with old files) === */
+  --color-accent-cyan: #a1a1aa;          /* retint to silver */
+  --color-accent-blue: #a1a1aa;          /* retint to silver */
+  --color-accent-violet: #a1a1aa;        /* retint to silver */
+  --color-accent-white: #ffffff;         /* true white accent */
+
+  /* === Typography === */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* === Radius === */
+  --radius-button: 0.5rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+
+  /* === Easing === */
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------------------------------------------------------------
+   Base layer — global element defaults
+---------------------------------------------------------------- */
+@layer base {
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+  a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: color 200ms var(--ease-out-quint);
+  }
+  a:hover {
+    color: #ffffff;
+  }
+
+  ::selection {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  img, svg, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+/* ---------------------------------------------------------------
+   Utilities — reusable surfaces + effects
+---------------------------------------------------------------- */
+@layer utilities {
+  .surface-zinc {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border-subtle);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  .surface-zinc-elevated {
+    background-color: var(--color-card-elevated);
+    border: 1px solid var(--color-border-subtle);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .surface-zinc-hover:hover {
+    border-color: var(--color-border-hover);
+    background-color: rgba(24, 24, 27, 0.85);
+  }
+
+  .border-hairline {
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  /* Silver/white text gradient */
+  .text-gradient-silver {
+    background-image: linear-gradient(135deg, #fafafa 0%, #a1a1aa 50%, #f4f4f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Subtle white glow — for icon buttons, orbit rings, etc. */
+  .glow-white-sm {
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+  }
+  .glow-white-md {
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.2);
+  }
+  .glow-white-lg {
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
   }
 }
 
-body {
-  margin: 0;
+/* ---------------------------------------------------------------
+   Keyframes (kept from Phase 3 — used by ProfileCenter)
+---------------------------------------------------------------- */
+@keyframes float-soft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

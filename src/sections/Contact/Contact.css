@@ -1,0 +1,21 @@
+/* ---------------------------------------------------------------
+   Contact feature-scoped styles.
+   Tailwind handles layout + typography; this file adds the
+   availability dot pulse and hover glow accent.
+---------------------------------------------------------------- */
+
+@keyframes availability-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.15); }
+}
+
+.contact-availability-dot {
+  animation: availability-pulse 2.5s ease-in-out infinite;
+}
+
+/* Reduced motion — disable pulse */
+@media (prefers-reduced-motion: reduce) {
+  .contact-availability-dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,94 @@
+/* ---------------------------------------------------------------
+   Orbital system — keyframes + 3D layer helpers.
+   All continuous animation lives here (CSS-composited, no JS).
+
+   COLOR SOURCES:
+   - --orbit-stroke   : ring outline border (default rgba white/12)
+   - --orbit-glow     : ring outer + inset glow (default cyan/40)
+   Per-ring overrides come from `orbitConfig.rings[i].glow` set
+   inline in OrbitRing.jsx. This file only provides fallbacks.
+
+   All values tuned for pure black (zinc-950) canvas — white hairline
+   strokes + soft cyan default glow.
+---------------------------------------------------------------- */
+
+@keyframes orbit-spin {
+  from { transform: rotateZ(0deg); }
+  to   { transform: rotateZ(360deg); }
+}
+@keyframes orbit-spin-reverse {
+  from { transform: rotateZ(0deg); }
+  to   { transform: rotateZ(-360deg); }
+}
+
+/* Outer container — establishes the 3D perspective */
+.orbital-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  perspective: var(--orbital-perspective, 1200px);
+  transform-style: preserve-3d;
+}
+
+/* Tilt wrapper — applied per ring, establishes the tilted plane.
+   Both children (spin wrapper + icons) live inside. */
+.orbital-plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Spinning layer — contains the ring outline + the icons.
+   Rotation is on this layer, keeping the icons' own transforms isolated. */
+.orbital-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: orbit-spin var(--orbit-duration, 20s) linear infinite;
+  will-change: transform;
+}
+.orbital-spin[data-direction='ccw'] {
+  animation-name: orbit-spin-reverse;
+}
+
+/* Paused state — applied via data-paused attribute on the stage */
+.orbital-stage[data-paused='true'] .orbital-spin {
+  animation-play-state: paused;
+}
+
+/* Ring outline (the visible ellipse) */
+.orbital-ring-outline {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--orbit-stroke, rgba(248, 250, 252, 0.12));
+  box-shadow:
+  0 0 24px -6px var(--orbit-glow, rgba(255, 255, 255, 0.25)),
+  inset 0 0 20px -10px var(--orbit-glow, rgba(255, 255, 255, 0.25));
+}
+
+/* An icon chip's wrapper — positioned at the top of the ring,
+   then rotated to its slot and counter-rotated for billboarding. */
+.orbital-icon-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.orbital-icon-chip {
+  /* The wrapper is at the ring center; the chip is offset outward by radius
+     through the slot's transform. This element is placed by OrbitIcon's
+     inline styles, so no positioning rules are needed here. */
+  transform-style: preserve-3d;
+}
+
+/* Reduced motion — keep the tilted arrangement, stop rotation */
+@media (prefers-reduced-motion: reduce) {
+  .orbital-spin {
+    animation: none !important;
+  }
+}

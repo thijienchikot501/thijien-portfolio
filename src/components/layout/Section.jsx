@@ -6,7 +6,7 @@ import { cn } from '@/utils/cn.js';
  */
 export default function Section({ id, className, children, ...rest }) {
   return (
-    <section id={id} className={cn('py-16 md:py-24', className)} {...rest}>
+   <section id={id} className={cn('pb-16 pt-28 md:pb-24 md:pt-32', className)} {...rest}>
       {children}
     </section>
   );
