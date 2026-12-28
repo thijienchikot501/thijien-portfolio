@@ -120,10 +120,10 @@ export const delivery = {
   mode: 'api',
   api: {
     url: import.meta.env.VITE_API_URL ?? '',
-    endpoint: `${import.meta.env.VITE_API_URL ?? ''}/api/contact`,
+    endpoint: '/api/contact',
   },
   mailto: {
-    to: 'supaxphili@gmail.com',
+    to: 'thijienchikot501@gmail.com',
   },
   emailjs: {
     serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID ?? '',
